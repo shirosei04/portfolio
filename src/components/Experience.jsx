@@ -16,7 +16,7 @@ export const Experience = () => {
             </p>
             <h3 className="mt-1 text-xl font-semibold">
               {job.role}
-              <span className="text-white/50"> · {job.company}</span>
+              <span className="text-white/50"> @ {job.company}</span>
             </h3>
             <ul className="mt-3 list-disc space-y-1.5 pl-5 text-white/60 marker:text-teal">
               {job.highlights.map((highlight) => (

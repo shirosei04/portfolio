@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { HiSparkles } from "react-icons/hi";
 import { useAiMode } from "../context/aiModeContext.js";
 import { profile } from "../data/profile.js";
 import { SocialLinks } from "./SocialLinks.jsx";
@@ -149,14 +148,11 @@ export const ProfileCard = () => {
               {profile.name}
             </h2>
 
-            <div className="relative mt-5 flex justify-center">
-              <span className="flex size-11 items-center justify-center rounded-full bg-olive text-ink">
-                <HiSparkles className="size-6" />
-              </span>
-            </div>
-
-            <p className="relative mx-auto mt-8 max-w-64 text-white/70">
-              {profile.shortBio}
+            <p
+              isLifted
+              className="relative mx-auto mt-8 max-w-64 text-white/70"
+            >
+              "{profile.shortBio}"
             </p>
 
             <SocialLinks
