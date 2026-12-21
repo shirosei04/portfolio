@@ -17,11 +17,11 @@ import {
 import mePhoto from "../assets/img/me.png";
 
 export const profile = {
-  name: "Johndy Sadac",
+  name: "JOHNDY SADAC",
   initials: "JS",
   photo: mePhoto,
   titleLines: ["Software", "Developer"],
-  shortBio: "I build reliable enterprise web systems with Laravel & React.",
+  shortBio: "The only limit to creativity is your imagination",
   tagline:
     "Have a passion for building intuitive and enganging web systems. Specializes in transforming your ideas into an actual robust design.",
   about: [
@@ -94,12 +94,12 @@ export const profile = {
   experience: [
     {
       role: "Software Developer",
-      company: "Intellect Philippines",
-      period: "2024 – Present",
+      company: "Intellect Engineering Pte Ltd",
+      period: "2024 - Present",
       highlights: [
-        "Build enterprise web systems for procurement, e-learning and asset management.",
+        "Build enterprise web systems for various processes such as procurements, e-learning and asset management.",
         "Integrate third-party APIs and OAuth 2.0 authentication.",
-        "Optimize backend performance and database design, and maintain legacy systems.",
+        "Optimize backend performance and database design, as well as maintenance and upgrade of legacy systems.",
       ],
     },
   ],
@@ -107,7 +107,7 @@ export const profile = {
     {
       degree: "BS Computer Science",
       school: "University of Baguio",
-      period: "2019 – 2024",
+      period: "2019 - 2024",
     },
   ],
   awards: ["3rd Place, Best Research · 16th SIT Research Presentation"],
