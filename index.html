@@ -4,6 +4,14 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        document.documentElement.dataset.mode =
+          localStorage.getItem("aiMode") === "on" ? "ai" : "minimal";
+      } catch {
+        document.documentElement.dataset.mode = "minimal";
+      }
+    </script>
     <title>Johndy Sadac - Software Developer</title>
   </head>
   <body>

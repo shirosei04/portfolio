@@ -12,9 +12,12 @@ const links = [
   },
 ];
 
-export const SocialLinks = ({ className = "" }) => {
+export const SocialLinks = ({
+  className = "",
+  linkClassName = "text-white/50 hover:text-olive",
+}) => {
   return (
-    <div className={`flex gap-5 ${className}`}>
+    <div className={`flex gap-6 ${className}`}>
       {links.map(({ label, href, Icon }) => {
         const isExternal = href.startsWith("http");
         return (
@@ -24,7 +27,7 @@ export const SocialLinks = ({ className = "" }) => {
             aria-label={label}
             target={isExternal ? "_blank" : undefined}
             rel={isExternal ? "noopener noreferrer" : undefined}
-            className="text-gray-500 transition-colors hover:text-blue-600"
+            className={`transition-colors ${linkClassName}`}
           >
             <Icon className="size-6" />
           </a>

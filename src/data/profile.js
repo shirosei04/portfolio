@@ -1,21 +1,126 @@
+import { FaAws } from "react-icons/fa6";
+import { HiFolder, HiHome, HiMail, HiUser } from "react-icons/hi";
+import {
+  SiBootstrap,
+  SiClaude,
+  SiDocker,
+  SiGit,
+  SiGithub,
+  SiLaravel,
+  SiLivewire,
+  SiMysql,
+  SiPhp,
+  SiPostgresql,
+  SiReact,
+  SiTailwindcss,
+} from "react-icons/si";
+import mePhoto from "../assets/img/me.png";
+
 export const profile = {
   name: "Johndy Sadac",
-  title: "Software Developer",
-  tagline: "I build clean, fast web apps with React.",
+  initials: "JS",
+  photo: mePhoto,
+  titleLines: ["Software", "Developer"],
+  shortBio: "I build reliable enterprise web systems with Laravel & React.",
+  tagline:
+    "Have a passion for building intuitive and enganging web systems. Specializes in transforming your ideas into an actual robust design.",
   about: [
-    "I'm a software developer who enjoys turning ideas into simple, reliable products.",
-    "Replace this with a short bio: what you work on, what you're learning, and what you're looking for next.",
+    "I'm a full-stack software developer, with solid experience on building and maintaining enterprise web systems from database design to deployment.",
+    "I specialize in PHP Laravel and work across the stack with React.js for my front-end.",
   ],
-  skills: ["JavaScript", "React", "Vite", "Tailwind CSS", "Git", "AWS"],
+  // Brand colors are part of each logo, not the site theme. Light variants are used
+  // where the main brand color is too dark to read on the dark tiles.
+  skills: [
+    { name: "PHP", category: "Language", Icon: SiPhp, color: "#8892BF" },
+    {
+      name: "Laravel",
+      category: "PHP Framework",
+      Icon: SiLaravel,
+      color: "#FF2D20",
+    },
+    {
+      name: "React",
+      category: "JavaScript Library",
+      Icon: SiReact,
+      color: "#61DAFB",
+    },
+    {
+      name: "Livewire",
+      category: "Laravel UI Framework",
+      Icon: SiLivewire,
+      color: "#FB70A9",
+    },
+    {
+      name: "PostgreSQL",
+      category: "Database",
+      Icon: SiPostgresql,
+      color: "#6B8FEF",
+    },
+    { name: "MySQL", category: "Database", Icon: SiMysql, color: "#5E9AD0" },
+    {
+      name: "Tailwind CSS",
+      category: "CSS Framework",
+      Icon: SiTailwindcss,
+      color: "#06B6D4",
+    },
+    {
+      name: "Bootstrap",
+      category: "CSS Framework",
+      Icon: SiBootstrap,
+      color: "#9B7AD8",
+    },
+    { name: "AWS", category: "Cloud Platform", Icon: FaAws, color: "#FF9900" },
+    {
+      name: "Docker",
+      category: "Containers",
+      Icon: SiDocker,
+      color: "#2496ED",
+    },
+    { name: "Git", category: "Version Control", Icon: SiGit, color: "#F05032" },
+    {
+      name: "GitHub",
+      category: "Code Hosting",
+      Icon: SiGithub,
+      color: "#FFFFFF",
+    },
+    {
+      name: "Claude AI",
+      category: "AI Assistant",
+      Icon: SiClaude,
+      color: "#D97757",
+    },
+  ],
+  archictures: ["MVC", "SDLC", "RESTful API"],
+  experience: [
+    {
+      role: "Software Developer",
+      company: "Intellect Philippines",
+      period: "2024 – Present",
+      highlights: [
+        "Build enterprise web systems for procurement, e-learning and asset management.",
+        "Integrate third-party APIs and OAuth 2.0 authentication.",
+        "Optimize backend performance and database design, and maintain legacy systems.",
+      ],
+    },
+  ],
+  education: [
+    {
+      degree: "BS Computer Science",
+      school: "University of Baguio",
+      period: "2019 – 2024",
+    },
+  ],
+  awards: ["3rd Place, Best Research · 16th SIT Research Presentation"],
   socials: {
     github: "https://github.com/shirosei04",
-    linkedin: "https://www.linkedin.com/in/YOUR-HANDLE",
-    email: "you@example.com",
+    linkedin: "https://www.linkedin.com/in/js04",
+    email: "sadacj03@gmail.com",
   },
 };
 
 export const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "#top", Icon: HiHome },
+  { label: "About", href: "#about", Icon: HiUser },
+  { label: "Projects", href: "#projects", Icon: HiFolder },
+  { label: "Contact", href: "#contact", Icon: HiMail },
 ];
