@@ -1,0 +1,160 @@
+/* Timeline (ms): 0 power-on line · 250 dash appears · 400–1600 gauge sweep
+   · 1600 "online" · 2300–2800 fade out. BootSequence finishes on the root's animationend. */
+
+.boot {
+  animation: boot-exit 0.5s ease-in 2.3s forwards;
+}
+
+.boot-scanline {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-sky);
+  box-shadow: 0 0 24px 4px var(--color-sky);
+  transform: scaleX(0);
+  animation: boot-power-on 0.45s ease-out forwards;
+}
+
+.boot-dash {
+  opacity: 0;
+  animation: boot-dash-in 0.35s ease-out 0.25s forwards;
+}
+
+.boot-tick {
+  stroke: var(--color-sage);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.15;
+  animation: boot-light 0.3s ease-out forwards;
+}
+
+.boot-track {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.08);
+  stroke-width: 6;
+}
+
+.boot-sweep {
+  fill: none;
+  stroke: var(--color-olive);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dashoffset: var(--arc);
+  filter: drop-shadow(0 0 6px var(--color-olive));
+  animation: boot-sweep 1.2s cubic-bezier(0.45, 0, 0.25, 1) 0.4s forwards;
+}
+
+.boot-needle {
+  transform-origin: 100px 100px;
+  transform: rotate(-135deg);
+  animation: boot-needle 1.2s cubic-bezier(0.45, 0, 0.25, 1) 0.4s forwards;
+}
+
+.boot-needle line {
+  stroke: white;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.boot-needle circle {
+  fill: var(--color-olive);
+}
+
+.boot-core {
+  fill: white;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  opacity: 0;
+  animation: boot-light 0.4s ease-out 1.6s forwards;
+}
+
+.boot-segment {
+  width: 1.25rem;
+  height: 0.5rem;
+  border-radius: 2px;
+  background: var(--color-sky);
+  opacity: 0.12;
+  animation: boot-light 0.2s ease-out forwards;
+}
+
+.boot-label-check {
+  color: var(--color-sage);
+  animation:
+    boot-blink 0.4s steps(2) 0.4s 3,
+    boot-hide 0.01s linear 1.6s forwards;
+}
+
+.boot-label-ready {
+  color: var(--color-olive);
+  text-shadow: 0 0 12px var(--color-olive);
+  opacity: 0;
+  animation: boot-light 0.3s ease-out 1.6s forwards;
+}
+
+@keyframes boot-power-on {
+  60% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  to {
+    transform: scaleX(1) scaleY(0);
+    opacity: 0;
+  }
+}
+
+@keyframes boot-dash-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes boot-light {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes boot-sweep {
+  50% {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: var(--arc);
+  }
+}
+
+@keyframes boot-needle {
+  50% {
+    transform: rotate(135deg);
+  }
+  to {
+    transform: rotate(-135deg);
+  }
+}
+
+@keyframes boot-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes boot-hide {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes boot-exit {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

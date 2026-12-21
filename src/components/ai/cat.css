@@ -1,0 +1,375 @@
+.pixel-cat {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70; /* above everything, including the boot screen (60) */
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  filter: drop-shadow(0 3px 0 rgb(0 0 0 / 0.25));
+  animation: fade-in 0.6s ease-out;
+}
+
+.pixel-cat[data-pose="held"] {
+  cursor: grabbing;
+}
+
+.pixel-cat[data-pose="walk"] .cat-sit,
+.pixel-cat[data-pose="run"] .cat-sit,
+.pixel-cat[data-pose="sit"] .cat-walk-a,
+.pixel-cat[data-pose="sit"] .cat-walk-b,
+.pixel-cat[data-pose="held"] .cat-ground,
+.pixel-cat[data-pose="gone"] .cat-ground,
+.pixel-cat:not([data-pose="held"]) .cat-hang {
+  display: none;
+}
+
+.cat-hang {
+  position: absolute;
+  top: 0;
+  left: 50%;
+}
+
+.pixel-cat {
+  transform-origin: 50% 100%;
+}
+
+.pixel-cat[data-pose="burst"] .cat-ground {
+  animation: cat-wobble 0.12s ease-in-out infinite alternate;
+}
+
+.pixel-cat[data-pose="burst"] .cat-walk-a,
+.pixel-cat[data-pose="burst"] .cat-walk-b {
+  display: none;
+}
+
+.cat-fish {
+  position: fixed;
+  z-index: 69;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 0 rgb(0 0 0 / 0.25));
+  animation:
+    cat-fish-drop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1),
+    cat-fish-bob 1.2s ease-in-out 0.4s infinite alternate;
+}
+
+.cat-pop {
+  position: fixed;
+  z-index: 70;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.cat-pop-particle {
+  position: absolute;
+  translate: -50% -50%;
+  animation: cat-pop-fly 0.8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+.cat-pop-heart {
+  position: absolute;
+  translate: -50% -50%;
+  animation: cat-pop-heart 0.9s ease-out forwards;
+}
+
+.cat-pop-text {
+  position: absolute;
+  translate: -50% -50%;
+  font-family: ui-monospace, monospace;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--color-olive);
+  text-shadow: 0 3px 0 rgb(0 0 0 / 0.35);
+  animation: cat-pop-text 0.9s ease-out forwards;
+}
+
+/* Bottom-right, in line with the navbar column; above the bottom bar on phones */
+.cat-feed-button {
+  position: fixed;
+  right: 1rem;
+  bottom: 7rem;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--color-surface) 85%, transparent);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    opacity 0.2s,
+    border-color 0.2s;
+  animation: fade-in 0.6s ease-out;
+}
+
+.cat-feed-button:hover:not([aria-disabled="true"]),
+.cat-feed-button:focus-visible:not([aria-disabled="true"]) {
+  border-color: var(--color-olive);
+  transform: translateY(-3px);
+}
+
+.cat-feed-button:hover:not([aria-disabled="true"]) .cat-feed-fish {
+  animation: cat-feed-wiggle 0.5s ease-in-out infinite alternate;
+}
+
+.cat-feed-button:active:not([aria-disabled="true"]) {
+  transform: scale(0.94);
+}
+
+.cat-feed-button[aria-disabled="true"] {
+  cursor: default;
+}
+
+.cat-feed-button[aria-disabled="true"] > :not(.cat-feed-tooltip) {
+  opacity: 0.45;
+}
+
+.cat-feed-tooltip {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 0.75rem);
+  padding: 0.4rem 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 0.6rem;
+  background: var(--color-surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: white;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  translate: 0.5rem -50%;
+  /* Introduce the button once, after the boot sequence has finished */
+  animation: cat-tooltip-intro 3.2s ease-out 3s;
+}
+
+.cat-feed-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  border: 6px solid transparent;
+  border-left-color: var(--color-surface);
+  translate: 0 -50%;
+}
+
+.cat-feed-button:hover .cat-feed-tooltip,
+.cat-feed-button:focus-visible .cat-feed-tooltip {
+  animation: cat-tooltip-in 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) forwards;
+}
+
+.cat-feed-meter {
+  display: flex;
+  gap: 3px;
+}
+
+.cat-feed-meter span {
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: rgb(255 255 255 / 0.15);
+}
+
+.cat-feed-meter span.is-full {
+  background: var(--color-olive);
+}
+
+@media (min-width: 768px) {
+  .cat-feed-button {
+    right: 1.5rem;
+    bottom: 1.5rem;
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
+.cat-land {
+  transform-origin: 50% 100%;
+  animation: cat-squash 0.45s ease-out;
+}
+
+.cat-walk-a,
+.cat-walk-b {
+  animation: cat-step 0.36s steps(1) infinite;
+}
+
+.cat-walk-b {
+  animation-delay: -0.18s;
+}
+
+.pixel-cat[data-pose="run"] .cat-ground {
+  animation: cat-run-bounce 0.22s ease-in-out infinite alternate;
+}
+
+.pixel-cat[data-pose="run"] .cat-walk-a,
+.pixel-cat[data-pose="run"] .cat-walk-b {
+  animation-duration: 0.16s;
+}
+
+.pixel-cat[data-pose="run"] .cat-walk-b {
+  animation-delay: -0.08s;
+}
+
+.cat-bubble {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  translate: -50% 0;
+  pointer-events: none;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-olive);
+  white-space: nowrap;
+  animation: cat-bubble 1.5s ease-out forwards;
+}
+
+@keyframes cat-squash {
+  30% {
+    transform: scale(1.2, 0.75);
+  }
+  65% {
+    transform: scale(0.92, 1.08);
+  }
+}
+
+@keyframes cat-wobble {
+  from {
+    transform: rotate(-4deg) scale(1.04, 0.96);
+  }
+  to {
+    transform: rotate(4deg) scale(0.96, 1.06);
+  }
+}
+
+@keyframes cat-fish-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-24px) scale(0.6);
+  }
+}
+
+@keyframes cat-fish-bob {
+  to {
+    transform: translateY(-5px) rotate(-6deg);
+  }
+}
+
+@keyframes cat-pop-fly {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes cat-pop-heart {
+  0% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  25% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-40px) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes cat-pop-text {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  20% {
+    transform: scale(1.2) translateY(-30px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translateY(-55px);
+    opacity: 0;
+  }
+}
+
+@keyframes cat-run-bounce {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+  to {
+    transform: translateY(-5px) rotate(-3deg);
+  }
+}
+
+@keyframes cat-tooltip-in {
+  from {
+    opacity: 0;
+    translate: 0.75rem -50%;
+    scale: 0.9;
+  }
+  to {
+    opacity: 1;
+    translate: 0 -50%;
+    scale: 1;
+  }
+}
+
+@keyframes cat-tooltip-intro {
+  0%,
+  100% {
+    opacity: 0;
+    translate: 0.75rem -50%;
+  }
+  10%,
+  85% {
+    opacity: 1;
+    translate: 0 -50%;
+  }
+  15% {
+    translate: -0.25rem -50%;
+  }
+}
+
+@keyframes cat-feed-wiggle {
+  from {
+    rotate: -8deg;
+  }
+  to {
+    rotate: 8deg;
+  }
+}
+
+@keyframes cat-step {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes cat-bubble {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}

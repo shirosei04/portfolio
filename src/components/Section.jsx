@@ -1,9 +1,9 @@
-export const Section = ({ id, title, children }) => {
+export const Section = ({ id, title, subtitle, children }) => {
   return (
-    <section id={id} className="mx-auto max-w-5xl scroll-mt-20 px-6 py-24">
-      <h2 className="mb-10 flex items-center gap-4 text-3xl font-bold tracking-tight text-gray-900">
-        {title}
-        <span className="h-px flex-1 bg-gray-200" />
+    <section id={id} className="scroll-mt-12 pt-28">
+      <h2 className="mb-12 text-5xl leading-[0.95] font-extrabold tracking-tight uppercase md:text-6xl">
+        <span className="block">{title}</span>
+        <span className="block text-sky/40">{subtitle}</span>
       </h2>
       {children}
     </section>

@@ -1,60 +1,29 @@
-import { useState } from "react";
-import { HiMenu, HiX } from "react-icons/hi";
-import { navLinks, profile } from "../data/profile.js";
+import { navLinks } from "../data/profile.js";
 
 export const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-gray-200/70 bg-white/80 backdrop-blur">
-      <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <a href="#hero" className="text-lg font-bold tracking-tight">
-          {profile.name.split(" ")[0]}
-          <span className="text-blue-600">.</span>
-        </a>
+    <nav
+      aria-label="Main"
+      className="fixed inset-x-0 bottom-4 z-50 flex justify-center md:inset-x-auto md:top-1/2 md:right-6 md:bottom-auto md:-translate-y-1/2"
+    >
+      <ul className="flex gap-2 rounded-3xl border border-white/10 bg-surface/80 p-2 backdrop-blur md:flex-col">
+        {navLinks.map(({ label, href, Icon }) => (
+          <li key={href}>
+            <a
+              href={href}
+              aria-label={label}
+              title={label}
+              className="group relative flex size-16 items-center justify-center rounded-2xl text-white/60 transition-colors hover:bg-denim/40 hover:text-olive md:size-20"
+            >
+              <Icon className="size-8 md:size-10" />
 
-        {/* Desktop links */}
-        <ul className="hidden gap-8 md:flex">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="text-sm font-medium text-gray-600 transition-colors hover:text-blue-600"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isOpen}
-          className="rounded-md p-1 text-gray-700 md:hidden"
-        >
-          {isOpen ? <HiX className="size-6" /> : <HiMenu className="size-6" />}
-        </button>
-      </nav>
-
-      {/* Mobile links */}
-      {isOpen && (
-        <ul className="flex flex-col gap-1 border-t border-gray-200 px-6 py-3 md:hidden">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                onClick={() => setIsOpen(false)}
-                className="block py-2 font-medium text-gray-700 hover:text-blue-600"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-    </header>
+              <span className="pointer-events-none absolute right-full mr-3 hidden rounded-md bg-surface px-2.5 py-1 text-sm whitespace-nowrap text-white opacity-0 transition-opacity group-hover:opacity-100 md:block">
+                {label}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 };

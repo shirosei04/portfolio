@@ -3,26 +3,29 @@ import { HiOutlineExternalLink } from "react-icons/hi";
 
 export const ProjectCard = ({ title, description, tech, repo, live }) => {
   return (
-    <article className="flex flex-col rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-      <h3 className="text-xl font-semibold text-gray-900">{title}</h3>
-      <p className="mt-3 flex-1 text-gray-600">{description}</p>
+    <article className="rounded-2xl border border-white/5 bg-surface p-7 transition-colors hover:border-sky/40">
+      <h3 className="text-2xl font-semibold">{title}</h3>
+      <p className="mt-3 text-white/50">{description}</p>
 
       <ul className="mt-5 flex flex-wrap gap-2">
         {tech.map((item) => (
-          <li key={item} className="font-mono text-xs text-gray-500">
+          <li
+            key={item}
+            className="rounded-md bg-denim/30 px-2.5 py-1 text-xs font-medium text-sky"
+          >
             {item}
           </li>
         ))}
       </ul>
 
       {(repo || live) && (
-        <div className="mt-5 flex gap-4">
+        <div className="mt-6 flex gap-5">
           {repo && (
             <a
               href={repo}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-sm font-medium text-gray-700 hover:text-blue-600"
+              className="flex items-center gap-2 text-sm font-medium text-white/70 hover:text-olive"
             >
               <FaGithub className="size-4" /> Code
             </a>
@@ -32,7 +35,7 @@ export const ProjectCard = ({ title, description, tech, repo, live }) => {
               href={live}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-sm font-medium text-gray-700 hover:text-blue-600"
+              className="flex items-center gap-2 text-sm font-medium text-white/70 hover:text-olive"
             >
               <HiOutlineExternalLink className="size-4" /> Live demo
             </a>
