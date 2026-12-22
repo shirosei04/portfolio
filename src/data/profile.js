@@ -24,6 +24,8 @@ export const profile = {
   shortBio: "The only limit to creativity is your imagination",
   tagline:
     "Have a passion for building intuitive and engaging web systems. Specializes in transforming your ideas into an actual robust design.",
+  ai_tagline:
+    "AI has changed what one developer can build. Ideas that used to stay in our heads, we can now explore, design and bring to life. Take the cat wandering across your screen: nobody asked for it, but here it is. So, what should we build next?",
   about: [
     "I'm a full-stack software developer, with solid experience on building and maintaining enterprise web systems from database design to deployment.",
     "I specialize in PHP Laravel and work across the stack with React.js for my front-end.",

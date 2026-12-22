@@ -24,3 +24,7 @@ dist-ssr
 *.sw?
 
 CLAUDE.md
+.vercel
+
+# Secrets (vercel dev reads .env, not .env.local)
+.env

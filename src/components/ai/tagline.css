@@ -1,0 +1,50 @@
+/* Words light up one by one, then the closing line pops in (--closing-delay, from AiTagline.jsx) */
+
+.ai-tagline-line {
+  transform-origin: top;
+  box-shadow: 0 0 16px var(--color-olive);
+  animation: ai-tagline-line 1.2s ease-out both;
+}
+
+.ai-tagline-word {
+  animation: ai-tagline-word 0.9s ease-out both;
+}
+
+.ai-tagline-closing {
+  animation: ai-tagline-closing 0.7s cubic-bezier(0.2, 0.8, 0.2, 1)
+    var(--closing-delay) both;
+}
+
+.ai-tagline.is-waiting * {
+  animation-play-state: paused;
+}
+
+@keyframes ai-tagline-line {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes ai-tagline-word {
+  from {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+    color: var(--color-olive);
+    text-shadow: 0 0 14px var(--color-olive);
+  }
+}
+
+@keyframes ai-tagline-closing {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-tagline * {
+    animation: none;
+  }
+}

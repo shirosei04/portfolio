@@ -266,6 +266,88 @@ body {
   }
 }
 
+/* ---------- AI toggle ---------- */
+
+/* Off: a light circles the border, a ring pulses outwards and the knob nudges towards "on".
+   On: a steady full-color border and glow. */
+.ai-toggle {
+  --ai-toggle-border: conic-gradient(
+    from var(--border-angle),
+    color-mix(in srgb, var(--color-sky) 35%, transparent) 0deg 220deg,
+    var(--color-sky) 280deg,
+    var(--color-olive) 340deg,
+    color-mix(in srgb, var(--color-sky) 35%, transparent) 360deg
+  );
+
+  border: 2px solid transparent;
+  /* The solid layer under the border keeps the page from showing through its dim part */
+  background:
+    linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+    var(--ai-toggle-border) border-box,
+    linear-gradient(var(--color-surface), var(--color-surface)) border-box;
+  transition: scale 0.2s ease-out;
+  animation:
+    border-loop 3.5s linear infinite,
+    ai-toggle-pulse 3s ease-out infinite;
+}
+
+.ai-toggle:hover {
+  scale: 1.03;
+}
+
+.ai-toggle-icon {
+  animation: ai-toggle-twinkle 3s ease-in-out infinite;
+}
+
+.ai-toggle[aria-checked="false"] .ai-toggle-knob {
+  animation: ai-toggle-nudge 3s ease-in-out infinite;
+}
+
+.ai-toggle[aria-checked="true"] {
+  --ai-toggle-border: linear-gradient(
+    90deg,
+    var(--color-olive),
+    var(--color-sage),
+    var(--color-sky),
+    var(--color-olive)
+  );
+
+  box-shadow: 0 0 28px -4px var(--color-olive);
+  animation: none;
+}
+
+@keyframes ai-toggle-pulse {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-olive) 55%, transparent);
+  }
+  50%,
+  to {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}
+
+@keyframes ai-toggle-twinkle {
+  0%,
+  40%,
+  100% {
+    transform: none;
+  }
+  15% {
+    transform: scale(1.3) rotate(14deg);
+  }
+}
+
+@keyframes ai-toggle-nudge {
+  0%,
+  30%,
+  100% {
+    transform: none;
+  }
+  12% {
+    transform: translateX(6px);
+  }
+}
+
 /* ---------- Mode switch: circular reveal from the toggle ---------- */
 
 /* --reveal-x/--reveal-y are set by AiModeProvider.jsx */
@@ -289,6 +371,13 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ai-toggle,
+  .ai-toggle-icon,
+  .ai-toggle[aria-checked="false"] .ai-toggle-knob {
+    animation: none;
+    transition: none;
+  }
+
   [data-mode="ai"] {
     .holo-card {
       transform: none;
