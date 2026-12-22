@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
+import { createSpaceBackdrop } from "./spaceBackdrop.js";
 
 const STAR_COLOR_VARS = ["--color-sky", "--color-sage", "--color-olive"];
-const NEBULA_COLOR_VARS = ["--color-denim", "--color-teal", "--color-sky"];
+const BACKDROP_COLORS = ["ink", "denim", "teal", "sky", "olive"];
 const AREA_PER_STAR = 9000; // px² of screen per star
 const MAX_STARS = 200;
 const NEAR = 0.02;
@@ -10,15 +11,8 @@ const BASE_SPEED = 0.0008; // depth units per 60fps frame
 const MAX_BOOST = 0.006;
 const TRAIL_FRAMES = 4;
 const CAMERA_RANGE = 0.05;
-// The nebula is only soft gradients, so it's painted small and scaled up
-const NEBULA_RESOLUTION = 0.25;
 
 const random = (min, max) => min + Math.random() * (max - min);
-
-const hexToRgba = (hex, alpha) => {
-  const value = parseInt(hex.replace("#", ""), 16);
-  return `rgba(${(value >> 16) & 255}, ${(value >> 8) & 255}, ${value & 255}, ${alpha})`;
-};
 
 const createStar = (colors, z = random(NEAR, FAR)) => ({
   x: random(-1, 1),
@@ -38,16 +32,16 @@ export const SpaceField = () => {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
     const styles = getComputedStyle(document.documentElement);
-    const readColors = (vars) =>
-      vars.map((name) => styles.getPropertyValue(name).trim());
-    const starColors = readColors(STAR_COLOR_VARS);
-    const nebulaColors = readColors(NEBULA_COLOR_VARS);
+    const readColor = (name) => styles.getPropertyValue(name).trim();
+    const starColors = STAR_COLOR_VARS.map(readColor);
+    const backdrop = createSpaceBackdrop(
+      Object.fromEntries(
+        BACKDROP_COLORS.map((name) => [name, readColor(`--color-${name}`)]),
+      ),
+    );
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-
-    const nebula = document.createElement("canvas");
-    const nebulaCtx = nebula.getContext("2d");
 
     let width = 0;
     let height = 0;
@@ -58,34 +52,6 @@ export const SpaceField = () => {
     let boost = 0;
     let lastScrollY = window.scrollY;
     const camera = { x: 0, y: 0, targetX: 0, targetY: 0 };
-
-    const paintNebula = () => {
-      // Oversized so the parallax offset never shows its edges
-      nebula.width = width * 1.4 * NEBULA_RESOLUTION;
-      nebula.height = height * 1.4 * NEBULA_RESOLUTION;
-      const clouds = [
-        { x: 0.25, y: 0.3, r: 0.45, color: nebulaColors[0], a: 0.35 },
-        { x: 0.75, y: 0.65, r: 0.4, color: nebulaColors[1], a: 0.22 },
-        { x: 0.55, y: 0.2, r: 0.3, color: nebulaColors[2], a: 0.12 },
-      ];
-      for (const cloud of clouds) {
-        const cx = cloud.x * nebula.width;
-        const cy = cloud.y * nebula.height;
-        const radius = cloud.r * Math.max(nebula.width, nebula.height);
-        const gradient = nebulaCtx.createRadialGradient(
-          cx,
-          cy,
-          0,
-          cx,
-          cy,
-          radius,
-        );
-        gradient.addColorStop(0, hexToRgba(cloud.color, cloud.a));
-        gradient.addColorStop(1, hexToRgba(cloud.color, 0));
-        nebulaCtx.fillStyle = gradient;
-        nebulaCtx.fillRect(0, 0, nebula.width, nebula.height);
-      }
-    };
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -102,7 +68,7 @@ export const SpaceField = () => {
       );
       stars = stars.slice(0, target);
       while (stars.length < target) stars.push(createStar(starColors));
-      paintNebula();
+      backdrop.resize(width, height, dpr);
     };
 
     const project = (star, z) => ({
@@ -111,14 +77,7 @@ export const SpaceField = () => {
     });
 
     const draw = (speed) => {
-      ctx.clearRect(0, 0, width, height);
-      ctx.drawImage(
-        nebula,
-        -width * 0.2 - camera.x * width * 0.4,
-        -height * 0.2 - camera.y * height * 0.4,
-        width * 1.4,
-        height * 1.4,
-      );
+      backdrop.draw(ctx, camera);
 
       ctx.lineCap = "round";
       for (const star of stars) {
@@ -179,12 +138,18 @@ export const SpaceField = () => {
     };
 
     resize();
-    window.addEventListener("resize", resize);
 
     if (reduceMotion) {
+      const redraw = () => {
+        resize();
+        draw(BASE_SPEED);
+      };
       draw(BASE_SPEED);
-      return () => window.removeEventListener("resize", resize);
+      window.addEventListener("resize", redraw);
+      return () => window.removeEventListener("resize", redraw);
     }
+
+    window.addEventListener("resize", resize);
 
     window.addEventListener("pointermove", handlePointerMove, {
       passive: true,
