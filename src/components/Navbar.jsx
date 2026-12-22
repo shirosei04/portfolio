@@ -11,7 +11,7 @@ export const Navbar = () => {
       aria-label="Main"
       className="fixed inset-x-0 bottom-4 z-50 flex justify-center md:inset-x-auto md:top-1/2 md:right-6 md:bottom-auto md:-translate-y-1/2"
     >
-      <ul className="flex gap-2 rounded-3xl border border-white/10 bg-surface/80 p-2 backdrop-blur md:flex-col">
+      <ul className="flex gap-2 rounded-3xl border border-white/10 bg-surface/80 p-2 backdrop-blur md:flex-col ai:bg-surface/95 ai:backdrop-blur-none">
         {navLinks.map(({ label, href, Icon }) => {
           const isActive = href.slice(1) === activeId;
           return (

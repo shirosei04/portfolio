@@ -23,7 +23,7 @@ export const profile = {
   titleLines: ["Software", "Developer"],
   shortBio: "The only limit to creativity is your imagination",
   tagline:
-    "Have a passion for building intuitive and enganging web systems. Specializes in transforming your ideas into an actual robust design.",
+    "Have a passion for building intuitive and engaging web systems. Specializes in transforming your ideas into an actual robust design.",
   about: [
     "I'm a full-stack software developer, with solid experience on building and maintaining enterprise web systems from database design to deployment.",
     "I specialize in PHP Laravel and work across the stack with React.js for my front-end.",

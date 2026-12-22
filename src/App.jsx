@@ -5,6 +5,7 @@ import { Experience } from "./components/Experience.jsx";
 import { Footer } from "./components/Footer.jsx";
 import { Hero } from "./components/Hero.jsx";
 import { Navbar } from "./components/Navbar.jsx";
+import { ScrollFade } from "./components/ScrollFade.jsx";
 import { ProfileCard } from "./components/ProfileCard.jsx";
 import { Projects } from "./components/Projects.jsx";
 import { useAiMode } from "./context/aiModeContext.js";
@@ -19,8 +20,23 @@ const PixelCat = lazy(() =>
     default: module.PixelCat,
   })),
 );
+const SpaceField = lazy(() =>
+  import("./components/ai/SpaceField.jsx").then((module) => ({
+    default: module.SpaceField,
+  })),
+);
+const ClaudeAlien = lazy(() =>
+  import("./components/ai/ClaudeAlien.jsx").then((module) => ({
+    default: module.ClaudeAlien,
+  })),
+);
+const CursorTrail = lazy(() =>
+  import("./components/ai/CursorTrail.jsx").then((module) => ({
+    default: module.CursorTrail,
+  })),
+);
 const FallingShapes = lazy(() =>
-  import("./components/ai/FallingShapes.jsx").then((module) => ({
+  import("./components/FallingShapes.jsx").then((module) => ({
     default: module.FallingShapes,
   })),
 );
@@ -30,18 +46,25 @@ export const App = () => {
 
   return (
     <div id="top">
-      {aiMode && (
-        <Suspense fallback={null}>
+      <Suspense fallback={null}>
+        {aiMode ? (
+          <>
+            <SpaceField />
+            <CursorTrail />
+            <ClaudeAlien />
+            <PixelCat />
+          </>
+        ) : (
           <FallingShapes />
-          <PixelCat />
-        </Suspense>
-      )}
+        )}
+      </Suspense>
       {isBooting && (
         <Suspense fallback={<div className="fixed inset-0 z-[60] bg-black" />}>
           <BootSequence onDone={finishBoot} />
         </Suspense>
       )}
 
+      <ScrollFade />
       <Navbar />
 
       <div className="mx-auto max-w-6xl px-6 pt-12 md:pr-32 lg:grid lg:grid-cols-[22rem_1fr] lg:gap-16">
