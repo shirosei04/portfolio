@@ -14,7 +14,7 @@ import {
   SiReact,
   SiTailwindcss,
 } from "react-icons/si";
-import mePhoto from "../assets/img/me.png";
+import mePhoto from "../assets/img/real.jpeg";
 
 export const profile = {
   name: "JOHNDY SADAC",
