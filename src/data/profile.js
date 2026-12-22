@@ -29,7 +29,8 @@ export const profile = {
     "I specialize in PHP Laravel and work across the stack with React.js for my front-end.",
   ],
   // Brand colors are part of each logo, not the site theme. Light variants are used
-  // where the main brand color is too dark to read on the dark tiles.
+  // where the main brand color is too dark to read on the dark tiles. `lightColor` replaces
+  // `color` in the light theme when the logo would disappear there.
   skills: [
     { name: "PHP", category: "Language", Icon: SiPhp, color: "#8892BF" },
     {
@@ -82,6 +83,7 @@ export const profile = {
       category: "Code Hosting",
       Icon: SiGithub,
       color: "#FFFFFF",
+      lightColor: "#181717",
     },
     {
       name: "Claude AI",

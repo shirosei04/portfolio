@@ -8,7 +8,9 @@ import { Navbar } from "./components/Navbar.jsx";
 import { ScrollFade } from "./components/ScrollFade.jsx";
 import { ProfileCard } from "./components/ProfileCard.jsx";
 import { Projects } from "./components/Projects.jsx";
+import { ThemeToggle } from "./components/ThemeToggle.jsx";
 import { useAiMode } from "./context/aiModeContext.js";
+import { useTheme } from "./context/themeContext.js";
 
 const BootSequence = lazy(() =>
   import("./components/ai/BootSequence.jsx").then((module) => ({
@@ -43,6 +45,7 @@ const FallingShapes = lazy(() =>
 
 export const App = () => {
   const { aiMode, isBooting, finishBoot } = useAiMode();
+  const { theme } = useTheme();
 
   return (
     <div id="top">
@@ -55,7 +58,8 @@ export const App = () => {
             <PixelCat />
           </>
         ) : (
-          <FallingShapes />
+          // Remount on theme change: the canvas reads the palette once, on mount
+          <FallingShapes key={theme} />
         )}
       </Suspense>
       {isBooting && (
@@ -65,6 +69,7 @@ export const App = () => {
       )}
 
       <ScrollFade />
+      <ThemeToggle />
       <Navbar />
 
       <div className="mx-auto max-w-6xl px-6 pt-12 md:pr-32 lg:grid lg:grid-cols-[22rem_1fr] lg:gap-16">

@@ -16,9 +16,12 @@ export const Experience = () => {
             </p>
             <h3 className="mt-1 text-xl font-semibold">
               {job.role}
-              <span className="text-white/50"> @ {job.company}</span>
+              <span className="text-fg/50 light:text-fg/75">
+                {" "}
+                @ {job.company}
+              </span>
             </h3>
-            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-white/60 marker:text-teal">
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-fg/60 marker:text-teal light:text-fg/75">
               {job.highlights.map((highlight) => (
                 <li key={highlight}>{highlight}</li>
               ))}
@@ -31,13 +34,13 @@ export const Experience = () => {
         {profile.education.map((item) => (
           <div
             key={item.degree}
-            className="rounded-2xl border border-white/5 bg-surface p-6"
+            className="rounded-2xl border border-fg/5 bg-surface p-6"
           >
             <p className="text-sm font-medium text-sage uppercase">
               {item.period}
             </p>
             <h3 className="mt-1 text-lg font-semibold">{item.degree}</h3>
-            <p className="text-white/50">{item.school}</p>
+            <p className="text-fg/50 light:text-fg/75">{item.school}</p>
           </div>
         ))}
       </div>

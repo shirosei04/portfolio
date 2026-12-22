@@ -141,7 +141,7 @@ export const ProfileCard = () => {
                   className="size-full object-cover"
                 />
               ) : (
-                <span className="flex size-full items-center justify-center text-7xl font-extrabold text-white/90">
+                <span className="flex size-full items-center justify-center text-7xl font-extrabold text-fg/90">
                   {profile.initials}
                 </span>
               )}
@@ -151,7 +151,7 @@ export const ProfileCard = () => {
               {profile.name}
             </h2>
 
-            <p className="relative mx-auto mt-8 max-w-64 text-white/70">
+            <p className="relative mx-auto mt-8 max-w-64 text-fg/70">
               "{profile.shortBio}"
             </p>
 

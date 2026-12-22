@@ -2,10 +2,14 @@
 
 @custom-variant ai (&:where([data-mode="ai"], [data-mode="ai"] *));
 
+/* AI mode is always dark, so the light theme never applies there */
+@custom-variant light (&:where([data-theme="light"]:not([data-mode="ai"]) *));
+
 /* static: always emit the palette variables, the AI-mode canvas reads them at runtime */
 @theme static {
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
 
+  --color-fg: #ffffff; /* text and hairlines */
   --color-ink: #111c2b;
   --color-surface: #1a2a3f;
 
@@ -14,6 +18,49 @@
   --color-teal: #6d8d88;
   --color-sky: #78a3c6;
   --color-denim: #416796;
+}
+
+[data-theme="light"]:not([data-mode="ai"]) {
+  --color-fg: #162a3a;
+  --color-ink: #d8eaf4;
+  --color-surface: #f6fafc;
+
+  --color-olive: #68732f;
+  --color-sage: #245f8a; /* darker shade of sky, for small text */
+  --color-teal: #3986ba;
+  --color-sky: #3986ba;
+  --color-denim: #a1d3f8;
+  --color-lime: #d9da8a; /* light theme only: too pale for text, used in gradients */
+
+  body {
+    background-image:
+      radial-gradient(
+        ellipse at top,
+        color-mix(in srgb, var(--color-denim) 70%, transparent),
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse at bottom right,
+        color-mix(in srgb, var(--color-lime) 45%, transparent),
+        transparent 50%
+      );
+  }
+
+  .holo-card {
+    filter: drop-shadow(
+      0 20px 30px color-mix(in srgb, var(--color-sage) 30%, transparent)
+    );
+  }
+
+  .holo-frame {
+    background: linear-gradient(
+      135deg,
+      var(--color-sky),
+      var(--color-denim),
+      var(--color-lime),
+      var(--color-olive)
+    );
+  }
 }
 
 html {
@@ -35,7 +82,7 @@ html {
 }
 
 body {
-  @apply bg-ink font-sans text-white antialiased;
+  @apply bg-ink font-sans text-fg antialiased;
   background-image: radial-gradient(
     ellipse at top,
     rgb(65 103 150 / 0.35),

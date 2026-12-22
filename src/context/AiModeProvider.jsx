@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useMemo, useState } from "react";
-import { flushSync } from "react-dom";
+import { revealTransition } from "../utils/revealTransition.js";
 import { AiModeContext } from "./aiModeContext.js";
 
 const STORAGE_KEY = "aiMode";
@@ -39,18 +39,7 @@ export const AiModeProvider = ({ children }) => {
         return;
       }
 
-      const update = () => flushSync(() => setAiMode((current) => !current));
-      if (!document.startViewTransition || reduceMotion) {
-        update();
-        return;
-      }
-
-      if (origin) {
-        const root = document.documentElement;
-        root.style.setProperty("--reveal-x", `${origin.x}px`);
-        root.style.setProperty("--reveal-y", `${origin.y}px`);
-      }
-      document.startViewTransition(update);
+      revealTransition(() => setAiMode((current) => !current), origin);
     },
     [aiMode],
   );

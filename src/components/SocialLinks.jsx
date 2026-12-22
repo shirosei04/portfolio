@@ -14,7 +14,7 @@ const links = [
 
 export const SocialLinks = ({
   className = "",
-  linkClassName = "text-white/50 hover:text-olive",
+  linkClassName = "text-fg/50 hover:text-olive",
 }) => {
   return (
     <div className={`flex gap-6 ${className}`}>
