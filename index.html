@@ -11,6 +11,12 @@
       } catch {
         document.documentElement.dataset.mode = "minimal";
       }
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("theme") === "light" ? "light" : "dark";
+      } catch {
+        document.documentElement.dataset.theme = "dark";
+      }
     </script>
     <title>Johndy Sadac - Software Developer</title>
   </head>

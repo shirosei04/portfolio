@@ -8,11 +8,14 @@ import "@fontsource/poppins/800.css";
 import "./index.css";
 import { App } from "./App.jsx";
 import { AiModeProvider } from "./context/AiModeProvider.jsx";
+import { ThemeProvider } from "./context/ThemeProvider.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <AiModeProvider>
-      <App />
-    </AiModeProvider>
+    <ThemeProvider>
+      <AiModeProvider>
+        <App />
+      </AiModeProvider>
+    </ThemeProvider>
   </StrictMode>,
 );
