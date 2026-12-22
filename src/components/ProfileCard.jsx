@@ -125,11 +125,14 @@ export const ProfileCard = () => {
               className="absolute top-[58%] -left-44 size-72 rounded-full border-2 border-dashed border-sage/30"
             />
 
+            {/* On desktop the card is sticky, so the photo shrinks with the window height to keep the
+                whole card visible. 23rem ≈ the rest of the card plus the sticky offset; raise it if
+                the card's text or spacing grows. */}
             <div
               onPointerEnter={handlePhotoEnter}
               onPointerLeave={handlePhotoLeave}
               onClick={handlePhotoClick}
-              className="holo-shape holo-photo relative mx-auto aspect-[4/5] w-full max-w-64 overflow-hidden bg-denim [--cut:1.5rem]"
+              className="holo-shape holo-photo relative mx-auto aspect-[4/5] w-full max-w-64 overflow-hidden bg-denim [--cut:1.5rem] lg:w-[max(9rem,min(100%,calc((100dvh_-_23rem)*0.8)))]"
             >
               {profile.photo ? (
                 <img
@@ -148,10 +151,7 @@ export const ProfileCard = () => {
               {profile.name}
             </h2>
 
-            <p
-              isLifted
-              className="relative mx-auto mt-8 max-w-64 text-white/70"
-            >
+            <p className="relative mx-auto mt-8 max-w-64 text-white/70">
               "{profile.shortBio}"
             </p>
 

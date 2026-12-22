@@ -1,0 +1,139 @@
+/* Visit timeline (3–5s, from --visit-duration): 0–12% eyes rise out of the corner ·
+   18–40% look left, right · 50–58% pop out · 62–82% greeting · 100% gone.
+   Translate percentages are tuned for the 45° corner wedge: at 30% the eyes clear both edges. */
+
+.alien-anchor {
+  position: fixed;
+  z-index: 65;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.alien-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  transform: translate(-50%, 100%);
+  pointer-events: auto;
+  cursor: pointer;
+  animation: alien-peek var(--visit-duration) ease-in-out forwards;
+}
+
+.alien-body svg {
+  display: block;
+}
+
+.alien-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: alien-look var(--visit-duration) steps(1, end) forwards;
+}
+
+.alien-bubble {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% -6px;
+  rotate: var(--counter-rotate);
+  padding: 3px 10px;
+  border: 1px solid var(--color-olive);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: white;
+  font-family: ui-monospace, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  animation: alien-bubble var(--visit-duration) ease-out forwards;
+}
+
+.alien-bubble.is-startled {
+  color: var(--color-olive);
+  opacity: 1;
+  animation: none;
+}
+
+.alien-body.is-startled {
+  animation: alien-startle 0.5s ease-in forwards;
+}
+
+.alien-body.is-startled .alien-eyes {
+  animation: none;
+}
+
+@keyframes alien-peek {
+  0% {
+    transform: translate(-50%, 100%);
+  }
+  12%,
+  45% {
+    transform: translate(-50%, 30%);
+  }
+  53% {
+    transform: translate(-50%, -18%);
+  }
+  58%,
+  86% {
+    transform: translate(-50%, -12%);
+  }
+  100% {
+    transform: translate(-50%, 100%);
+  }
+}
+
+@keyframes alien-look {
+  0% {
+    transform: none;
+  }
+  18% {
+    transform: translateX(-1px);
+  }
+  29% {
+    transform: translateX(1px);
+  }
+  40% {
+    transform: none;
+  }
+  60% {
+    transform: scaleY(0.2);
+  }
+  62% {
+    transform: none;
+  }
+  80% {
+    transform: scaleY(0.2);
+  }
+  82% {
+    transform: none;
+  }
+}
+
+@keyframes alien-bubble {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  64%,
+  80% {
+    opacity: 1;
+  }
+  85%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The current peek position isn't known here, so the startle hops from just past popped-out */
+@keyframes alien-startle {
+  0% {
+    transform: translate(-50%, -12%);
+  }
+  25% {
+    transform: translate(-50%, -20%);
+  }
+  100% {
+    transform: translate(-50%, 100%);
+  }
+}
